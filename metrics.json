@@ -1,0 +1,732 @@
+{
+  "raw_shape": {
+    "lims": [
+      3000,
+      25
+    ],
+    "weather": [
+      5564,
+      6
+    ]
+  },
+  "missing_rate": {
+    "result_value_num": 0.996,
+    "judge_stdr": 0.9863,
+    "judge_stdr_num": 1.0,
+    "train_prdlst_code": 0.0027,
+    "mnfctur_cmpny_nm": 0.5013,
+    "legal_dong_code": 0.0737
+  },
+  "dup_rows": 0,
+  "leak_check": {
+    "검출": {
+      "검출": 42,
+      "불검출": 0,
+      "양성": 35,
+      "양성(1/5)": 19,
+      "양성,음성,음성,음성,음성": 46,
+      "음성": 0,
+      "음성, 음성, 음성, 음성, 음성": 0,
+      "음성,음성,음성,음성,음성": 0
+    },
+    "불검출": {
+      "검출": 0,
+      "불검출": 698,
+      "양성": 0,
+      "양성(1/5)": 0,
+      "양성,음성,음성,음성,음성": 0,
+      "음성": 691,
+      "음성, 음성, 음성, 음성, 음성": 776,
+      "음성,음성,음성,음성,음성": 693
+    }
+  },
+  "weather_outliers_iqr": {
+    "avg_temp": 0,
+    "avg_humidity": 0,
+    "avg_solar_rad": 0
+  },
+  "n": 3000,
+  "pos": 142,
+  "pos_rate": 0.04733333333333333,
+  "n_weather_features": 86,
+  "feature_pipeline_steps": [
+    "drop_leakage: ColumnDropper",
+    "missing_flags: MissingFlagger",
+    "address: AddressParser",
+    "dates: DateFeatures",
+    "interactions: InteractionFeatures",
+    "station: NearestStationMatcher",
+    "weather: WeatherWindowFeatures"
+  ],
+  "lot_diag": {
+    "n_lots": 965,
+    "pos_lots": 50,
+    "label_consistent_lots": 0.9948186528497409
+  },
+  "assoc_tests": [
+    {
+      "var": "식품유형",
+      "sample_p": 0.0007681492695738566,
+      "lot_p": 0.4868891044698527
+    },
+    {
+      "var": "월",
+      "sample_p": 0.05534253769935995,
+      "lot_p": 0.9240425601952237
+    },
+    {
+      "var": "30일 평균기온",
+      "sample_p": 0.0005690997350029647,
+      "lot_p": 0.24029098451137543
+    },
+    {
+      "var": "30일 평균습도",
+      "sample_p": 0.010057007893919945,
+      "lot_p": 0.5693410038948059
+    }
+  ],
+  "split": {
+    "test_cutoff": "2026-06-02",
+    "train": {
+      "n": 2432,
+      "pos": 109,
+      "from": "2025-01-01",
+      "to": "2026-06-01"
+    },
+    "test": {
+      "n": 568,
+      "pos": 33,
+      "from": "2026-06-02",
+      "to": "2026-10-13"
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train_n": 364,
+        "train_pos": 29,
+        "val_n": 447,
+        "val_pos": 18,
+        "val_from": "2025-03-22",
+        "val_to": "2025-06-20",
+        "train_to": "2025-03-21"
+      },
+      {
+        "fold": 2,
+        "train_n": 811,
+        "train_pos": 47,
+        "val_n": 352,
+        "val_pos": 1,
+        "val_from": "2025-06-21",
+        "val_to": "2025-09-21",
+        "train_to": "2025-06-20"
+      },
+      {
+        "fold": 3,
+        "train_n": 1163,
+        "train_pos": 48,
+        "val_n": 433,
+        "val_pos": 13,
+        "val_from": "2025-09-22",
+        "val_to": "2025-12-11",
+        "train_to": "2025-09-21"
+      },
+      {
+        "fold": 4,
+        "train_n": 1596,
+        "train_pos": 61,
+        "val_n": 456,
+        "val_pos": 33,
+        "val_from": "2025-12-13",
+        "val_to": "2026-03-04",
+        "train_to": "2025-12-11"
+      },
+      {
+        "fold": 5,
+        "train_n": 2052,
+        "train_pos": 94,
+        "val_n": 380,
+        "val_pos": 15,
+        "val_from": "2026-03-05",
+        "val_to": "2026-06-01",
+        "train_to": "2026-03-04"
+      }
+    ]
+  },
+  "results": [
+    {
+      "stage": "S1_식품단독",
+      "model": "LogisticRegression",
+      "val_pr_auc": 0.0505556681,
+      "val_roc_auc": 0.5348654427,
+      "val_fold_pr_auc": [
+        0.0645,
+        0.0069,
+        0.0502,
+        0.1406,
+        0.0326
+      ],
+      "test_threshold": 0.8658,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5132823563,
+      "test_pr_auc": 0.0641724056,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "RandomForest",
+      "val_pr_auc": 0.0710771991,
+      "val_roc_auc": 0.5826018612,
+      "val_fold_pr_auc": [
+        0.0417,
+        0.0029,
+        0.0463,
+        0.1713,
+        0.0704
+      ],
+      "test_threshold": 0.4927,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5395072218,
+      "test_pr_auc": 0.1901043762,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "XGBoost",
+      "val_pr_auc": 0.0601031226,
+      "val_roc_auc": 0.5809230382,
+      "val_fold_pr_auc": [
+        0.0383,
+        0.0044,
+        0.0391,
+        0.1344,
+        0.0484
+      ],
+      "test_threshold": 0.3729,
+      "test_accuracy": 0.9471830986,
+      "test_precision": 0.6363636364,
+      "test_recall": 0.2121212121,
+      "test_f1": 0.3181818182,
+      "test_roc_auc": 0.5141319739,
+      "test_pr_auc": 0.2743533896,
+      "test_tn": 531,
+      "test_fp": 4,
+      "test_fn": 26,
+      "test_tp": 7,
+      "params": null
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "LightGBM",
+      "val_pr_auc": 0.0572392558,
+      "val_roc_auc": 0.5399459256,
+      "val_fold_pr_auc": [
+        0.0638,
+        0.0033,
+        0.0291,
+        0.1146,
+        0.0658
+      ],
+      "test_threshold": 0.7782,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.4564712546,
+      "test_pr_auc": 0.1819359666,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "LogisticRegression_Optuna",
+      "val_pr_auc": 0.1216880996,
+      "val_roc_auc": 0.528998994,
+      "val_fold_pr_auc": [
+        0.0722,
+        0.0062,
+        0.0339,
+        0.3008,
+        0.0732
+      ],
+      "test_threshold": 0.9739,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5212121212,
+      "test_pr_auc": 0.0599003111,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": {
+        "C": 0.0667236717,
+        "l1_ratio": 0.0
+      }
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "RandomForest_Optuna",
+      "val_pr_auc": 0.083503227,
+      "val_roc_auc": 0.5559104628,
+      "val_fold_pr_auc": [
+        0.0394,
+        0.004,
+        0.0564,
+        0.1829,
+        0.0435
+      ],
+      "test_threshold": 0.6671,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5720758992,
+      "test_pr_auc": 0.1852328087,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 4,
+        "min_samples_leaf": 4,
+        "max_features": "sqrt",
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "stage": "S1_식품단독",
+      "model": "XGBoost_Optuna",
+      "val_pr_auc": 0.0659936493,
+      "val_roc_auc": 0.5373805332,
+      "val_fold_pr_auc": [
+        0.0371,
+        0.0036,
+        0.0411,
+        0.1742,
+        0.0508
+      ],
+      "test_threshold": 0.4829,
+      "test_accuracy": 0.9507042254,
+      "test_precision": 1.0,
+      "test_recall": 0.1515151515,
+      "test_f1": 0.2631578947,
+      "test_roc_auc": 0.5128292268,
+      "test_pr_auc": 0.2417498645,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 28,
+      "test_tp": 5,
+      "params": {
+        "spw_mult": 0.4866721383,
+        "n_estimators": 700,
+        "learning_rate": 0.0108131436,
+        "max_depth": 2,
+        "min_child_weight": 1.2434528363,
+        "subsample": 0.7211714407,
+        "colsample_bytree": 0.4611303081,
+        "reg_lambda": 14.1120007392,
+        "gamma": 1.7133611568
+      }
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "LogisticRegression",
+      "val_pr_auc": 0.0427068199,
+      "val_roc_auc": 0.5482331489,
+      "val_fold_pr_auc": [
+        0.037,
+        0.0039,
+        0.031,
+        0.0732,
+        0.0429
+      ],
+      "test_threshold": 0.1533,
+      "test_accuracy": 0.8327464789,
+      "test_precision": 0.0303030303,
+      "test_recall": 0.0606060606,
+      "test_f1": 0.0404040404,
+      "test_roc_auc": 0.3364485981,
+      "test_pr_auc": 0.0441920011,
+      "test_tn": 471,
+      "test_fp": 64,
+      "test_fn": 31,
+      "test_tp": 2,
+      "params": null
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "RandomForest",
+      "val_pr_auc": 0.0482775291,
+      "val_roc_auc": 0.561971831,
+      "val_fold_pr_auc": [
+        0.0381,
+        0.0118,
+        0.0345,
+        0.0876,
+        0.0382
+      ],
+      "test_threshold": 0.1312,
+      "test_accuracy": 0.9295774648,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.4915321439,
+      "test_pr_auc": 0.0763971148,
+      "test_tn": 528,
+      "test_fp": 7,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "XGBoost",
+      "val_pr_auc": 0.0564959002,
+      "val_roc_auc": 0.5781878773,
+      "val_fold_pr_auc": [
+        0.0358,
+        0.0056,
+        0.0659,
+        0.0927,
+        0.0562
+      ],
+      "test_threshold": 0.0892,
+      "test_accuracy": 0.9348591549,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5118096856,
+      "test_pr_auc": 0.0601864521,
+      "test_tn": 531,
+      "test_fp": 4,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "LightGBM",
+      "val_pr_auc": 0.0487861893,
+      "val_roc_auc": 0.5564071932,
+      "val_fold_pr_auc": [
+        0.0393,
+        0.0061,
+        0.049,
+        0.1048,
+        0.0366
+      ],
+      "test_threshold": 0.0492,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5603511753,
+      "test_pr_auc": 0.076109752,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": null
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "LogisticRegression_Optuna",
+      "val_pr_auc": 0.0741562506,
+      "val_roc_auc": 0.6240788481,
+      "val_fold_pr_auc": [
+        0.0403,
+        0.0028,
+        0.1904,
+        0.0619,
+        0.068
+      ],
+      "test_threshold": 0.5338,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.3333616539,
+      "test_pr_auc": 0.1056338795,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": {
+        "C": 0.0054152441,
+        "l1_ratio": 1.0
+      }
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "RandomForest_Optuna",
+      "val_pr_auc": 0.0632803308,
+      "val_roc_auc": 0.5938506036,
+      "val_fold_pr_auc": [
+        0.0372,
+        0.0053,
+        0.0972,
+        0.1022,
+        0.0518
+      ],
+      "test_threshold": 0.4718,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5269895214,
+      "test_pr_auc": 0.0821938779,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 4,
+        "min_samples_leaf": 4,
+        "max_features": "sqrt",
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "stage": "S2_기후결합",
+      "model": "XGBoost_Optuna",
+      "val_pr_auc": 0.0689008023,
+      "val_roc_auc": 0.5863807847,
+      "val_fold_pr_auc": [
+        0.0368,
+        0.006,
+        0.0685,
+        0.1391,
+        0.0643
+      ],
+      "test_threshold": 0.499,
+      "test_accuracy": 0.9419014085,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5758142169,
+      "test_pr_auc": 0.1226256183,
+      "test_tn": 535,
+      "test_fp": 0,
+      "test_fn": 33,
+      "test_tp": 0,
+      "params": {
+        "spw_mult": 0.6175194434,
+        "n_estimators": 300,
+        "learning_rate": 0.0122283942,
+        "max_depth": 2,
+        "min_child_weight": 4.4865640073,
+        "subsample": 0.8381285921,
+        "colsample_bytree": 0.851369843,
+        "reg_lambda": 16.6655950324,
+        "gamma": 0.4532224818
+      }
+    },
+    {
+      "stage": "S3_하이브리드DL",
+      "model": "Dense+GRU",
+      "val_pr_auc": 0.1246199147,
+      "val_roc_auc": null,
+      "val_fold_pr_auc": null,
+      "test_threshold": 0.0556,
+      "test_accuracy": 0.9190140845,
+      "test_precision": 0.1176470588,
+      "test_recall": 0.0606060606,
+      "test_f1": 0.08,
+      "test_roc_auc": 0.5435853866,
+      "test_pr_auc": 0.0916336013,
+      "test_tn": 520,
+      "test_fp": 15,
+      "test_fn": 31,
+      "test_tp": 2,
+      "params": null
+    }
+  ],
+  "final": {
+    "stage": "S1_식품단독",
+    "model": "LogisticRegression_Optuna",
+    "test": {
+      "threshold": 0.9739,
+      "accuracy": 0.9419014084507042,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5212121212121212,
+      "pr_auc": 0.05990031107502782,
+      "tn": 535,
+      "fp": 0,
+      "fn": 33,
+      "tp": 0
+    },
+    "capture": {
+      "top10": 0.030303030303030304,
+      "top20": 0.15151515151515152,
+      "top30": 0.2727272727272727
+    },
+    "test_base_rate": 0.058098591549295774
+  },
+  "random_kfold_reference": {
+    "model": "S1_식품단독 LogisticRegression_Optuna",
+    "random_kfold_pr_auc": 0.113098312258893,
+    "timeseries_val_pr_auc": 0.12168809955650026
+  },
+  "stage_best": {
+    "S1_식품단독": {
+      "model": "LogisticRegression_Optuna",
+      "val_pr_auc": 0.12168809955650026,
+      "test_pr_auc": 0.05990031107502782
+    },
+    "S2_기후결합": {
+      "model": "LogisticRegression_Optuna",
+      "val_pr_auc": 0.07415625059601057,
+      "test_pr_auc": 0.10563387947142958
+    },
+    "S3_하이브리드DL": {
+      "model": "Dense+GRU",
+      "val_pr_auc": 0.12461991467565096,
+      "test_pr_auc": 0.0916336012812058
+    }
+  },
+  "perm_group": {
+    "식품·공간·시간": 0.01492
+  },
+  "perm_top10": [
+    {
+      "feature": "season",
+      "imp": 0.00364,
+      "sd": 0.00191,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "train_prdlst_nm_2",
+      "imp": 0.00349,
+      "sd": 0.00266,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "cmpny_missing",
+      "imp": 0.00263,
+      "sd": 0.00317,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "month_cos",
+      "imp": 0.00247,
+      "sd": 0.00177,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "train_prdlst_nm",
+      "imp": 0.00175,
+      "sd": 0.00346,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "p3_x_season",
+      "imp": 0.00054,
+      "sd": 9e-05,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "prduct_nm",
+      "imp": 0.00021,
+      "sd": 0.0001,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "quarter",
+      "imp": 0.00011,
+      "sd": 0.00012,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "date_basis",
+      "imp": 8e-05,
+      "sd": 0.00068,
+      "group": "식품·공간·시간"
+    },
+    {
+      "feature": "is_winter",
+      "imp": 0.0,
+      "sd": 0.0,
+      "group": "식품·공간·시간"
+    }
+  ],
+  "error": {
+    "by_p3": {
+      "산양유": {
+        "FN": 3,
+        "TN": 93
+      },
+      "수산물가공품": {
+        "FN": 3,
+        "TN": 80
+      },
+      "아이스크림류": {
+        "FN": 4,
+        "TN": 100
+      },
+      "조리식품": {
+        "FN": 10,
+        "TN": 91
+      },
+      "즉석섭취.편의식품류": {
+        "FN": 6,
+        "TN": 69
+      },
+      "치즈류": {
+        "FN": 7,
+        "TN": 102
+      }
+    },
+    "by_month": {
+      "6": {
+        "FN": 5,
+        "TN": 106
+      },
+      "7": {
+        "FN": 6,
+        "TN": 114
+      },
+      "8": {
+        "FN": 9,
+        "TN": 138
+      },
+      "9": {
+        "FN": 9,
+        "TN": 121
+      },
+      "10": {
+        "FN": 4,
+        "TN": 56
+      }
+    },
+    "mean_prob_by_type": {
+      "FN": 0.1994,
+      "TN": 0.2019
+    }
+  },
+  "serving_check": {
+    "max_abs_diff": 0.0,
+    "flagged": 0
+  }
+}
