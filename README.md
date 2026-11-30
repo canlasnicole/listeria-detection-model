@@ -23,8 +23,8 @@
 | `listeria_pipeline.py` | 전체 파이프라인 (사용자 정의 변환기, threefold 분할, 모델, 평가) |
 | `listeria_pipeline.ipynb` | 같은 코드의 노트북 버전 |
 | `make_figures.py` | 보고서 그림 생성 |
-| `results/` | 지표(metrics.json, model_comparison.csv), 테스트 예측, 그림 |
-| `report/` | 최종 보고서 PDF |
+| 지표(metrics.json, model_comparison.csv), 테스트 예측, 그림 |
+| 최종 보고서 PDF |
 
 ## 실행
 ```bash
